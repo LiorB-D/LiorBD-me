@@ -13,11 +13,18 @@ export default async function Page({
   if (!blogPost) {
     return <NotFound />;
   }
+  const Content = blogPost.content;
   return (
     <div>
       <h1 className="text-4xl">{blogPost.title}</h1>
       <p className="mt-4">{blogPost.date.toDateString()}</p>
-      <MarkdownBlock className={"mt-10"} content={blogPost.content} />
+      {typeof Content === "string" ? (
+        <MarkdownBlock className="mt-10" content={Content} />
+      ) : (
+        <div className="mt-10">
+          <Content />
+        </div>
+      )}
     </div>
   );
 }

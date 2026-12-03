@@ -26,10 +26,10 @@ export default function Page() {
     img_url: string;
   }> = [
     {
-      title: "A Philosophy of Software Design",
-      author: "John Ousterhout",
+      title: "Site Reliability Engineering: How Google Runs Production Systems",
+      author: "Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy (editors)",
       img_url:
-        "https://m.media-amazon.com/images/P/173210221X.01.L.jpg",
+        "https://m.media-amazon.com/images/P/149192912X.01.L.jpg",
     },
   ];
 

@@ -7,6 +7,13 @@ export type Book = {
 };
 
 const books: Record<string, Book> = {
+  "a-philosophy-of-software-design": {
+    title: "A Philosophy of Software Design",
+    author: "John Ousterhout",
+    color: "#FFFFFF",
+    accentColor: "#000000",
+    dateRead: new Date("2026-12-01"),
+  },
   saladin: {
     title:
       "Saladin: The Sultan Who Vanquished the Crusaders and Built an Islamic Empire",

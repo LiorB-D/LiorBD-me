@@ -1,3 +1,4 @@
+import type { MDXContent } from "mdx/types";
 import BUILDING_VR_WEBSITES from "./posts/BuildingVRSites";
 import CAPSET_PROBLEM from "./posts/CapSetProblem";
 import DRIVING_NEUROEVOLUTION from "./posts/DrivingNeuroevolution";
@@ -14,16 +15,16 @@ import SIMPLICIAL_COMPLEXES from "./posts/SimplicialComplexes";
 import SURVEY_OF_MATH_SPACES from "./posts/SurveyMathSpaces";
 import THOUGHTS_ON_LLMS from "./posts/ThoughtsOnLLMs";
 import THOUGHTS_ON_OCT_SEVEN from "./posts/ThoughtsOnOctSeven";
-import BURNOUT from "./posts/Burnout";
+import BURNOUT from "./posts/Burnout.mdx";
 import OPTIMIZING_CODE_FOR_HUMAN_MEMORY from "./posts/OptimizingForHumanMemory";
 import TANSTAAFL from "./posts/TANSTAAFL";
-import HOW_TO_ASK_QUESTIONS from "./posts/HowToAskQuestions";
+import HOW_TO_ASK_QUESTIONS from "./posts/HowToAskQuestions.mdx";
 import ADVICE_FOR_JOB_SEEKERS from "./posts/AdviceForJobSeekers";
-import BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST from "./posts/BuildingSeparateChainedHashmapsInRust";
+import BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST from "./posts/BuildingSeparateChainedHashmapsInRust.mdx";
 
 export type BlogContent = {
   title: string;
-  content: string;
+  content: string | MDXContent;
   date: Date;
   hidden?: boolean;
 };

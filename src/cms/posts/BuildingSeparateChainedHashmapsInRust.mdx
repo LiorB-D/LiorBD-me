@@ -1,4 +1,3 @@
-const BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST = `
 Hashmaps are magic wands to convert linear lookups into constant lookups.
 
 Good software engineers convert their favorite magic wands 
@@ -10,15 +9,15 @@ Let's try to be good software engineers.
 Hashmaps (AKA dictionaries or hash tables) have
 a deceptively simple interface:
 
-- \`Insert\`: Place a value under a given
+- `Insert`: Place a value under a given
   key
-- \`Get\`: Retrieve the value for a
+- `Get`: Retrieve the value for a
   key
 
 An inefficient implementation of such
 an interface would be:
 
-\`\`\`rust
+```rust
 struct NotQuiteAHashMap<K, V> {
     vec: Vec<(K, V)>,
 }
@@ -35,7 +34,7 @@ impl<K: PartialEq, V> NotQuiteAHashMap<K, V> {
             .map(|(_, value)| value)
     }
 }
-\`\`\`
+```
 
 That get method searches linearly through the vector, taking $O(n)$
 to find the value. That's no bueno.
@@ -55,16 +54,16 @@ Easy enough.
 Technically this satisfies
 the conditions for a hash function:
 
-\`\`\`rust
+```rust
 fn hash(key: &str) -> u8 {
     key.bytes().sum() % 100
 }
-\`\`\`
+```
 
 You may have seen a hash
 function like this before as a checksum.
 
-Though \`hash\` may satisfy our limited definition, it is not particularly useful as a hash function.
+Though `hash` may satisfy our limited definition, it is not particularly useful as a hash function.
 
 The magic comes when we introduce stronger constraints.
 
@@ -118,7 +117,7 @@ of outputs is not logically connected
 to the distribution of inputs. 
 
 For example
-if our hash function is $h: \\mathbb{Z} \\to \\mathbb{N}$,
+if our hash function is $h: \mathbb{Z} \to \mathbb{N}$,
 we would expect that $h(2)$ and $h(3)$
 are not near each other. In the eyes
 of malicious actors, the hash function
@@ -134,7 +133,7 @@ should appear "random". This property:
 
 Two very simple hash functions are [djb2](https://en.wikipedia.org/wiki/Jenkins_hash_function) and [FNV-1a](https://en.wikipedia.org/wiki/Fowler–Noll–Vo_hash_function).
 
-\`\`\`rust
+```rust
 fn gen_djb2_hash(value: &str) -> u64 {
     let mut hash: u64 = 5381;
 
@@ -155,20 +154,20 @@ fn gen_fnv1a_hash(value: &str) -> u64 {
 
     hash
 }
-\`\`\`
+```
 
-In math notation, let $s = b_1 b_2 \\ldots b_n$ be a byte sequence.
+In math notation, let $s = b_1 b_2 \ldots b_n$ be a byte sequence.
 
 For **djb2**, we initialize $h_0 = 5381$ and iterate:
 
 $$
-h_i = 33 \\cdot h_{i-1} + b_i \\pmod{2^{64}}
+h_i = 33 \cdot h_{i-1} + b_i \pmod{2^{64}}
 $$
 
 For **FNV-1a**, we initialize $h_0 = 14695981039346656037$ and iterate:
 
 $$
-h_i = (h_{i-1} \\oplus b_i) \\cdot 1099511628211 \\pmod{2^{64}}
+h_i = (h_{i-1} \oplus b_i) \cdot 1099511628211 \pmod{2^{64}}
 $$
 
 In both cases the final hash is $h_n$.
@@ -177,13 +176,13 @@ Neither function is cryptographic, but both spread similar inputs across very di
 Notice how close strings produce unrelated hashes:
 
 $$
-\\begin{array}{c|cc}
-\\text{Input} & h_{\\text{djb2}} & h_{\\text{FNV-1a}} \\\\
-\\hline
-\\text{Dog} & 193454815 & 16192511150618563145 \\\\
-\\text{Dogs} & 6384009010 & 243764422440794254 \\\\
-\\text{Cat} & 193453277 & 859104620111048583 \\\\
-\\end{array}
+\begin{array}{c|cc}
+\text{Input} & h_{\text{djb2}} & h_{\text{FNV-1a}} \\
+\hline
+\text{Dog} & 193454815 & 16192511150618563145 \\
+\text{Dogs} & 6384009010 & 243764422440794254 \\
+\text{Cat} & 193453277 & 859104620111048583 \\
+\end{array}
 $$
 
 
@@ -195,7 +194,7 @@ where the index of each key-value pair is determined by a hash function.
 
 Suppose we are using a hash function $h$ and we start with an array of length $L$.
 To insert the key-value $(k, v)$, we
-insert $(k,v)$ at index $h(k) \\mod L$.
+insert $(k,v)$ at index $h(k) \mod L$.
 
 Thus we can find our value by looking
 up a particular index, instead of searching linearly through the list.
@@ -258,7 +257,7 @@ However, if we are using a good hash function, collisions should be rare.
 
 We'll use djb-2 as our hashmap:
 
-\`\`\`rust
+```rust
 fn gen_djb_2_hash(value: &str) -> u64 {
     let mut hash: u64 = 5381;
     let value_bytes = value.bytes();
@@ -268,11 +267,11 @@ fn gen_djb_2_hash(value: &str) -> u64 {
     }
     hash
 }
-\`\`\`
+```
 
 We'll keep our hashmap simple with only functions for insertion and retrieval.
 
-\`\`\`rust
+```rust
 struct CustomHashMap<V> {
     buckets: Vec<Vec<(String, V)>>,
     capacity: usize
@@ -321,7 +320,7 @@ impl<V: Clone> CustomHashMap<V> {
         return None
     }
 }
-\`\`\`
+```
 
 Now the elephant in the room is our fixed capacity of 16. 
 If we are inserting thousands of entries, we will lose our constant-time lookups very quickly.
@@ -334,7 +333,7 @@ We'll avoid that complexity for now.
 
 We can then use our hashmap with:
 
-\`\`\`rust
+```rust
 fn main() {
     let mut hmap: CustomHashMap<i32> = CustomHashMap::new(None);
 
@@ -344,8 +343,4 @@ fn main() {
         println!("Key '{}': {:?}", i, hmap.get(&i.to_string()));
     }
 }
-\`\`\`
-
-`;
-
-export default BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST;
+```
