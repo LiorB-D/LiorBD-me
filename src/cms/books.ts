@@ -7,6 +7,13 @@ export type Book = {
 };
 
 const books: Record<string, Book> = {
+  "site-reliability-engineering": {
+    title: "Site Reliability Engineering: How Google Runs Production Systems",
+    author: "Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy (editors)",
+    color: "#FFFFFF",
+    accentColor: "#880000",
+    dateRead: new Date("2026-12-13"),
+  },
   "a-philosophy-of-software-design": {
     title: "A Philosophy of Software Design",
     author: "John Ousterhout",

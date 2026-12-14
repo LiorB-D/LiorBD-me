@@ -21,6 +21,7 @@ import TANSTAAFL from "./posts/TANSTAAFL";
 import HOW_TO_ASK_QUESTIONS from "./posts/HowToAskQuestions.mdx";
 import ADVICE_FOR_JOB_SEEKERS from "./posts/AdviceForJobSeekers";
 import BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST from "./posts/BuildingSeparateChainedHashmapsInRust.mdx";
+import MY_FAVORITE_BOOKS_OF_2026 from "./posts/MyFavoriteBooksOf2026.mdx";
 
 export type BlogContent = {
   title: string;
@@ -30,6 +31,11 @@ export type BlogContent = {
 };
 
 export const BLOGS: Record<string, BlogContent> = {
+  "my-favorite-books-of-2026": {
+    title: "My Favorite Books of 2026",
+    content: MY_FAVORITE_BOOKS_OF_2026,
+    date: new Date("2026-12-07"),
+  },
   "hammers-searching-nails": {
     title: "In Defense of Hammers Without Nails",
     content: HAMMERS_SEARCHING_NAILS,

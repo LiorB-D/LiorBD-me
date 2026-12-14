@@ -1,6 +1,13 @@
 import type { MDXComponents } from "mdx/types";
 import React from "react";
 
+const bookCoverClass =
+  "mx-auto my-6 h-[300px] w-[200px] object-contain";
+
+const isBookCover = (src?: string) =>
+  !!src?.includes("images.booksense.com") ||
+  !!src?.match(/m\.media-amazon\.com\/images\/P\//);
+
 export const postComponents = {
   h1: ({ ...props }) => <h1 className="mt-10 text-4xl mb-4" {...props} />,
   h2: ({ ...props }) => <h2 className="mt-8 text-2xl" {...props} />,
@@ -52,6 +59,9 @@ export const postComponents = {
         controls
       />
     ) : (
-      <img className="mx-auto my-6" {...props} />
+      <img
+        className={isBookCover(props.src) ? bookCoverClass : "mx-auto my-6"}
+        {...props}
+      />
     ),
 } satisfies MDXComponents;

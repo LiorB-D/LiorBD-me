@@ -26,10 +26,10 @@ export default function Page() {
     img_url: string;
   }> = [
     {
-      title: "Site Reliability Engineering: How Google Runs Production Systems",
-      author: "Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy (editors)",
+      title: "The Caves of Steel",
+      author: "Isaac Asimov",
       img_url:
-        "https://m.media-amazon.com/images/P/149192912X.01.L.jpg",
+        "https://m.media-amazon.com/images/P/0553293400.01.L.jpg",
     },
   ];
 
