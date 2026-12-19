@@ -31,6 +31,12 @@ export default function Page() {
       img_url:
         "https://m.media-amazon.com/images/P/0553293400.01.L.jpg",
     },
+    {
+      title: "The Theoretical Minimum",
+      author: "Leonard Susskind and George Hrabovsky",
+      img_url:
+        "https://m.media-amazon.com/images/P/0465075681.01.L.jpg",
+    },
   ];
 
   return (
