@@ -22,6 +22,7 @@ import HOW_TO_ASK_QUESTIONS from "./posts/HowToAskQuestions.mdx";
 import ADVICE_FOR_JOB_SEEKERS from "./posts/AdviceForJobSeekers";
 import BUILDING_SEPARATE_CHAINED_HASHMAPS_IN_RUST from "./posts/BuildingSeparateChainedHashmapsInRust.mdx";
 import MY_FAVORITE_BOOKS_OF_2026 from "./posts/MyFavoriteBooksOf2026.mdx";
+import GO_THE_COGNITIVE_GYM from "./posts/GoTheCognitiveGym.mdx";
 
 export type BlogContent = {
   title: string;
@@ -31,6 +32,11 @@ export type BlogContent = {
 };
 
 export const BLOGS: Record<string, BlogContent> = {
+  "go-to-the-cognitive-gym": {
+    title: "Go to the Cognitive Gym",
+    content: GO_THE_COGNITIVE_GYM,
+    date: new Date("2026-12-19"),
+  },
   "my-favorite-books-of-2026": {
     title: "My Favorite Books of 2026",
     content: MY_FAVORITE_BOOKS_OF_2026,
